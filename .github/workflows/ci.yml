@@ -16,6 +16,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.11", "3.12", "3.13", "3.14"]
+        # GitHub often runs short of macOS machines, so test only the oldest and newest there.
+        exclude:
+          - {os: macos-latest, python: "3.12"}
+          - {os: macos-latest, python: "3.13"}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
