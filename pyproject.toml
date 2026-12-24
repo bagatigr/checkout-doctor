@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "checkout-doctor"
+dynamic = ["version"]
+description = "Check whether a Node.js project agrees with itself, and with your machine, before you install anything."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "BSL-1.0"
+license-files = ["LICENSE"]
+keywords = ["nodejs", "nvmrc", "engines", "packagemanager", "lockfile", "ci"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Repository = "https://github.com/bagatigr/checkout-doctor"
+Changelog = "https://github.com/bagatigr/checkout-doctor/blob/main/CHANGELOG.md"
+
+[project.scripts]
+checkout-doctor = "checkout_doctor:main"
+
+[tool.hatch.version]
+path = "checkout_doctor.py"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["checkout_doctor.py"]
