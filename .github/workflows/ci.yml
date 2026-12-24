@@ -11,8 +11,6 @@ permissions:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
-    # Windows supports only --snapshot mode and has not been run by hand yet.
-    continue-on-error: ${{ matrix.os == 'windows-latest' }}
     strategy:
       fail-fast: false
       matrix:
